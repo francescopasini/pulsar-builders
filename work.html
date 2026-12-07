@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulsar Builders · Case study</title>
+<meta name="claude:search" content="A dark, space-themed website for a software studio that builds custom business applications. Visitors explore pages styled like a radio telescope readout, with a spinning pulsar, star charts, pulse ridge plots and a tuning dial for navigation. Similar to an agency landing page or studio portfolio.">
+<meta name="description" content="Pulsar Builders designs, builds and runs personalised business applications you can trust.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="tuning">
+<a class="brand" href="index.html" data-lock="home"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ebe8e0" stroke-width="3"><path d="M20 32 a12 12 0 0 1 24 0" opacity=".9"/><path d="M11 32 a21 21 0 0 1 42 0" opacity=".55"/><path d="M3 32 a29 29 0 0 1 58 0" opacity=".25"/></g><circle cx="32" cy="32" r="5.5" fill="#8fb2ff"/><path d="M8 44 H56" stroke="#ebe8e0" stroke-width="3" stroke-linecap="round"/></svg><span>Pulsar Builders</span></a><a class="btn small primary cta-top" href="contact.html" data-demo>Get a free demo →</a>
+<main>
+
+<header class="head">
+  <div>
+    <h1>One warehouse, <span class="it">many hospitals,</span> no lost boxes</h1>
+    <p class="lede">One example from our work: Shipments, an application that moves medicine from a central warehouse to the hospitals that need it. Every project is different. This one shows how we think.</p>
+  </div>
+</header>
+<div class="ridge-wrap"><canvas class="ridge" data-mode="route" data-seed="21" aria-hidden="true"></canvas></div>
+
+<section class="sec">
+  <div class="body">
+    <div class="split" data-depth="1">
+      <h2>Every box needs <span class="it">four people</span> to agree</h2>
+      <div>
+        <p class="lede" style="margin-top:0">Before a new medicine reaches the pharmacy, hospitals test it on volunteer patients. Those hospitals need a steady supply, sent from one central warehouse.</p>
+        <p>Every shipment needs someone to ask for it, someone to price the paperwork, someone to sign it off and a courier to deliver it. That kind of work usually lives in emails and spreadsheets, where requests get lost and nobody can say where a box is.</p>
+      </div>
+    </div>
+    <div class="fig routefig" data-depth="1.2">
+      <svg id="route" role="img" aria-label="The route of a shipment: the hospital asks, a coordinator prepares and prices it, a manager approves or sends it back, the courier delivers."></svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="body">
+    <div class="split rev" data-depth="1">
+      <div class="app panel">
+        <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span>Shipments<span class="cap">coordinator view</span></div>
+        <table><thead><tr><th>Shipment</th><th>Hospital</th><th>Status</th></tr></thead><tbody id="mock"></tbody></table>
+        <span class="cap">Simplified screen with sample data.</span>
+      </div>
+      <ul class="facts">
+        <li><b>Each person sees their part</b>Hospitals see their own stock and requests. Coordinators see their queue. The courier sees jobs, never prices.</li>
+        <li><b>Nothing leaves half-priced</b>A request can't move on until every line of the paperwork has a value.</li>
+        <li><b>The right person, automatically</b>Each hospital and study has its own coordinator, so requests land on the right desk.</li>
+        <li><b>Shortcuts where they're allowed</b>Hospitals that don't need a manager's sign-off skip that step on their own.</li>
+      </ul>
+    </div>
+    <p class="bridge" data-depth="1.3">Swap medicines for spare parts, wine or furniture. The shape of the problem is the same.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="body">
+    <h2 data-depth="1">Other things we could build</h2>
+    <ul class="catalog">
+      <li data-depth="1"><div class="panel"><span class="cap">Field service</span><h3>Technician scheduling and job sheets</h3><p>A heating company plans tomorrow's boiler visits. The technician fills in the job sheet on a phone, the customer signs on the screen, and the invoice goes out that evening.</p></div></li>
+      <li data-depth="1.15"><div class="panel"><span class="cap">Stock</span><h3>Warehouse stock with automatic reorders</h3><p>A spare-parts distributor sees every shelf live. When bearings drop below ten, a purchase order drafts itself and waits for approval.</p></div></li>
+      <li data-depth="1.3"><div class="panel"><span class="cap">Sales</span><h3>Customer pipeline for a wine distributor</h3><p>Every restaurant, tasting and order in one place, with a nudge when a regular hasn't reordered in six weeks.</p></div></li>
+      <li data-depth="1"><div class="panel"><span class="cap">Bookings</span><h3>Clinic appointments and follow-ups</h3><p>A physiotherapy clinic takes bookings online, sends reminders, and keeps notes the next therapist can read before the session.</p></div></li>
+      <li data-depth="1.15"><div class="panel"><span class="cap">Rental</span><h3>Equipment rental and maintenance logs</h3><p>A scaffolding firm knows what's out, with whom, until when, and which pieces are due for inspection.</p></div></li>
+      <li data-depth="1.3"><div class="panel"><span class="cap">Purchasing</span><h3>Supplier onboarding and purchase approvals</h3><p>New suppliers upload their documents once. Purchases over a set amount wait for the right manager's sign-off.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<section class="cta-end"><h2>Have something like Shipments in mind?</h2><a class="btn" href="contact.html" data-demo>Get a free demo →</a></section><footer><span class="serif">Pulsar Builders</span><span class="cap">Personalised applications you can trust</span></footer>
+<nav class="tuner" aria-label="Pages"><a href="index.html" data-lock="tune: home">Home</a><a href="trust.html" data-lock="tune: why us">Why us</a><a href="process.html" data-lock="tune: how we work">How we work</a><a href="work.html" aria-current="page" data-lock="tune: case study">Case study</a><a href="contact.html" data-lock="tune: contact">Contact</a></nav>
+<script src="assets/space.js"></script>
+</body>
+</html>
