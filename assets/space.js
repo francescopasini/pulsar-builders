@@ -41,8 +41,14 @@ function drawDust() {
   }
 }
 
+// sky height = the large viewport (address bar hidden), so it never changes while scrolling on mobile
+const lvh = document.createElement('div');
+lvh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+body.appendChild(lvh);
+const skyH = () => Math.max(lvh.offsetHeight, innerHeight);
+H = skyH();
 function resize() {
-  W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = skyH(); DPR = Math.min(devicePixelRatio || 1, 2);
   sky.width = W * DPR; sky.height = H * DPR;
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
   drawDust();
@@ -344,14 +350,12 @@ const T = (en, it) => IT ? it : en;
 //    rows with the same Request ID come from the same visitor, and Stage says how far they got.
 //    Leave id empty to skip.
 // 2. FORM_ENDPOINT: a form service endpoint such as https://formspree.io/f/xxxx.
-// 3. Otherwise the answers are handed to the visitor's email app.
 const GOOGLE_FORM = {
   id: '1FAIpQLSclLpjJBtnriAubiDKEBWYQ6bbTyabP9rPglBj5MTUlNNqCMA',
   email: 'entry.2125723608', when: 'entry.2031606951', description: 'entry.786965891',
   request: 'entry.2051025974', stage: 'entry.502775067',
 };
 const FORM_ENDPOINT = '';
-const FORM_FALLBACK_TO = 'francesco.pasini@live.it';
 const demo = document.createElement('dialog');
 demo.id = 'demo'; demo.setAttribute('aria-labelledby', 'demo-title');
 demo.innerHTML = `
@@ -465,10 +469,6 @@ dForm.addEventListener('submit', async e => {
       return;
     }
     dNext.disabled = false;
-  } else {
-    const bodyTxt = `Email: ${data.email}\nWhen: ${data.when}\n\n${data.description}`;
-    location.href = `mailto:${FORM_FALLBACK_TO}?subject=${encodeURIComponent('Free demo request')}&body=${encodeURIComponent(bodyTxt)}`;
-    msg.textContent = T("Your email app should open with your request filled in. Press send and we'll take it from there.", 'Si aprirà la tua app di posta con la richiesta già compilata. Premi invia e al resto pensiamo noi.');
   }
   dShow(3);
 });
@@ -698,7 +698,9 @@ for (const b of $$('[data-copy]')) b.addEventListener('click', async () => {
 
 /* ---------- loop ---------- */
 let rzT;
-addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(resize, 120); });
+let rzW = innerWidth;
+// mobile browsers fire resize when the address bar slides in/out: only rebuild when the width really changes
+addEventListener('resize', () => { if (innerWidth === rzW && skyH() === H) return; rzW = innerWidth; clearTimeout(rzT); rzT = setTimeout(resize, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
 resize();
 /* moons are lit from the pulsar: the bright side faces it, the shadow falls away from it */
