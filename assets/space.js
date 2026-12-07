@@ -520,8 +520,12 @@ if (tuner) {
   const setFreq = () => {};
   links.forEach((a, i) => {
     const t = ang(i);
-    a.style.setProperty('--lx', CX + Math.cos(t) * (R + 26) + 'px');
-    a.style.setProperty('--ly', CY - Math.sin(t) * (R + 26) + 'px');
+    // labels sit on a circle just outside the dial, with their rows equally spaced in height
+    const LR = R + 26, half = (n - 1) / 2, k = Math.min(i, n - 1 - i);
+    const h0 = Math.sin(ang(0)) * LR, hy = half ? h0 + (LR - h0) * k / half : LR;
+    const hx = Math.sqrt(Math.max(0, LR * LR - hy * hy)) * Math.sign(Math.round(Math.cos(t) * 1000));
+    a.style.setProperty('--lx', CX + hx + 'px');
+    a.style.setProperty('--ly', CY - hy + 'px');
     if (a.getAttribute('aria-current') === 'page') tn.cur = i;
     a.addEventListener('pointerenter', () => { tn.nt = ang(i); setFreq(i); });
     a.addEventListener('pointerleave', () => { if (!tn.drag) { tn.nt = ang(tn.cur); setFreq(tn.cur); } });
