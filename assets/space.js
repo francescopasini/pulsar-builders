@@ -726,4 +726,22 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ---------- case study screenshots: click to enlarge ---------- */
+const shotBtns = $$('.shot-btn');
+if (shotBtns.length) {
+  const box = document.createElement('dialog');
+  box.id = 'shotbox';
+  box.innerHTML = `<div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="t"></span><button type="button">${T('Close', 'Chiudi')} ✕</button></div><img alt="">`;
+  body.appendChild(box);
+  const img = $('img', box), title = $('.t', box);
+  $('button', box).addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  shotBtns.forEach(b => b.addEventListener('click', () => {
+    const s = $('img', b);
+    img.src = s.currentSrc || s.src; img.alt = s.alt;
+    title.textContent = $('figcaption', b.closest('figure')).textContent;
+    box.showModal();
+  }));
+}
 }

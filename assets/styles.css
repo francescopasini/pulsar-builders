@@ -305,3 +305,20 @@ footer .legal a:hover{color:var(--ink)}
 /* home slogan */
 .slogan{margin:26px 0 0;font:600 clamp(22px,2.6vw,34px)/1.15 var(--serif);color:var(--ha);letter-spacing:-.005em}
 .slogan + .lede{margin-top:14px}
+
+/* case study screenshots */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.shot{margin:0}
+.shot-btn{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;text-align:left;cursor:zoom-in;transition:border-color .25s,box-shadow .25s}
+.shot-btn:hover,.shot-btn:focus-visible{border-color:rgba(95,168,255,.55);box-shadow:0 0 0 1px rgba(95,168,255,.25),0 18px 50px -20px rgba(95,168,255,.35)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:14px;max-width:48ch;color:var(--dim);font-size:15px;line-height:1.5}
+#shotbox{width:min(1600px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:1px solid var(--line);background:var(--bg2);color:var(--ink);overflow:auto}
+#shotbox::backdrop{background:rgba(4,5,8,.86)}
+#shotbox img{display:block;width:100%;height:auto}
+#shotbox .app-bar button{margin-left:auto;background:none;border:0;color:var(--dim);font:500 15px var(--sans);cursor:pointer;padding:4px 6px}
+#shotbox .app-bar button:hover{color:var(--ink)}
+@media (max-width:760px){
+  .shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--gut));padding-right:var(--gut);padding-bottom:6px}
+  .shot{scroll-snap-align:start}
+}
