@@ -333,6 +333,10 @@ function reticle() {
   dot.style.transform = `translate(${mouse.x - 2}px,${mouse.y - 2}px)`; dot.style.opacity = mouse.in ? 1 : 0;
 }
 
+/* ---------- language: the page's <html lang> picks the strings ---------- */
+const IT = document.documentElement.lang === 'it';
+const T = (en, it) => IT ? it : en;
+
 /* ---------- free demo request: a three-step form ---------- */
 // Where requests go, first match wins:
 // 1. GOOGLE_FORM: answers land in the "Pulsar Builders - Free demo request" Google Form (Drive folder
@@ -352,33 +356,33 @@ const demo = document.createElement('dialog');
 demo.id = 'demo'; demo.setAttribute('aria-labelledby', 'demo-title');
 demo.innerHTML = `
   <form id="demo-form" novalidate>
-    <div class="d-top"><span class="d-prog" aria-hidden="true"><i></i><i></i><i></i></span><span class="d-count" id="demo-count">Step 1 of 3</span><button type="button" class="d-x" aria-label="Close">×</button></div>
+    <div class="d-top"><span class="d-prog" aria-hidden="true"><i></i><i></i><i></i></span><span class="d-count" id="demo-count">${T('Step 1 of 3', 'Passo 1 di 3')}</span><button type="button" class="d-x" aria-label="${T('Close', 'Chiudi')}">×</button></div>
     <section class="d-step" data-step="0">
-      <h2 id="demo-title">Where should we send your demo?</h2>
-      <label for="demo-email">Your work email</label>
-      <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+      <h2 id="demo-title">${T('Where should we send your demo?', 'Dove ti mandiamo la demo?')}</h2>
+      <label for="demo-email">${T('Your work email', 'La tua email di lavoro')}</label>
+      <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="${T('name@company.com', 'nome@azienda.it')}" required>
       <p class="d-err" id="demo-email-err" role="alert"></p>
     </section>
     <section class="d-step" data-step="1" hidden>
-      <h2>When do you need the app?</h2>
-      <div class="d-opts" role="radiogroup" aria-label="When do you need the app?">
-        <label><input type="radio" name="when" value="Now" id="demo-when-now"><span><b>Now</b>The problem is already costing us</span></label>
-        <label><input type="radio" name="when" value="Soon" id="demo-when-soon"><span><b>Soon</b>In the next few months</span></label>
-        <label><input type="radio" name="when" value="Haven't decided" id="demo-when-undecided"><span><b>Haven't decided</b>Just exploring for now</span></label>
+      <h2>${T('When do you need the app?', 'Quando ti serve l\'app?')}</h2>
+      <div class="d-opts" role="radiogroup" aria-label="${T('When do you need the app?', 'Quando ti serve l\'app?')}">
+        <label><input type="radio" name="when" value="Now" id="demo-when-now"><span><b>${T('Now', 'Subito')}</b>${T('The problem is already costing us', 'Il problema ci costa già')}</span></label>
+        <label><input type="radio" name="when" value="Soon" id="demo-when-soon"><span><b>${T('Soon', 'Presto')}</b>${T('In the next few months', 'Nei prossimi mesi')}</span></label>
+        <label><input type="radio" name="when" value="Haven't decided" id="demo-when-undecided"><span><b>${T("Haven't decided", "Non ho ancora deciso")}</b>${T('Just exploring for now', 'Per ora mi sto informando')}</span></label>
       </div>
       <p class="d-err" id="demo-when-err" role="alert"></p>
     </section>
     <section class="d-step" data-step="2" hidden>
-      <h2>What should it do?</h2>
-      <label for="demo-desc">A few sentences: what your team does, and where the work gets stuck</label>
-      <textarea id="demo-desc" name="description" rows="5" maxlength="800" placeholder="We take orders by phone and email, then retype them into a spreadsheet. Stock is never up to date."></textarea>
+      <h2>${T('What should it do?', 'Cosa deve fare?')}</h2>
+      <label for="demo-desc">${T('A few sentences: what your team does, and where the work gets stuck', 'Qualche frase: di cosa si occupa il tuo team e dove il lavoro si inceppa')}</label>
+      <textarea id="demo-desc" name="description" rows="5" maxlength="800" placeholder="${T('We take orders by phone and email, then retype them into a spreadsheet. Stock is never up to date.', 'Prendiamo gli ordini per telefono e per email, poi li ricopiamo in un foglio Excel. Il magazzino non è mai aggiornato.')}"></textarea>
       <p class="d-err" id="demo-desc-err" role="alert"></p>
     </section>
     <section class="d-step d-done" data-step="3" hidden>
-      <h2>Thanks, we're on it</h2>
+      <h2>${T("Thanks, we're on it", "Grazie, ci pensiamo noi")}</h2>
       <p id="demo-done-msg"></p>
     </section>
-    <div class="d-nav"><button type="button" class="btn small d-back">Back</button><button type="submit" class="btn primary d-next">Next →</button></div>
+    <div class="d-nav"><button type="button" class="btn small d-back">${T('Back', 'Indietro')}</button><button type="submit" class="btn primary d-next">${T('Next →', 'Avanti →')}</button></div>
   </form>`;
 body.append(demo);
 const dForm = $('#demo-form', demo), dSteps = $$('.d-step', demo), dBack = $('.d-back', demo), dNext = $('.d-next', demo);
@@ -410,9 +414,9 @@ function dShow(i) {
   dStep = i;
   dSteps.forEach((s, k) => { s.hidden = k !== i; });
   $$('.d-prog i', demo).forEach((el, k) => el.classList.toggle('on', k <= Math.min(i, 2)));
-  $('#demo-count', demo).textContent = i < 3 ? `Step ${i + 1} of 3` : 'Sent';
+  $('#demo-count', demo).textContent = i < 3 ? T(`Step ${i + 1} of 3`, `Passo ${i + 1} di 3`) : T('Sent', 'Inviata');
   dBack.style.visibility = i > 0 && i < 3 ? 'visible' : 'hidden';
-  dNext.textContent = i === 2 ? 'Send request →' : i === 3 ? 'Close' : 'Next →';
+  dNext.textContent = i === 2 ? T('Send request →', 'Invia richiesta →') : i === 3 ? T('Close', 'Chiudi') : T('Next →', 'Avanti →');
   const f = dSteps[i].querySelector('input,textarea');
   if (f) setTimeout(() => f.focus(), 30);
 }
@@ -420,12 +424,12 @@ function dErr(id, msg) { $('#' + id, demo).textContent = msg; return !msg; }
 function dValid(i) {
   if (i === 0) {
     const v = $('#demo-email', demo).value.trim();
-    return dErr('demo-email-err', !v ? 'Enter your email address' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : "That email address doesn't look right");
+    return dErr('demo-email-err', !v ? T('Enter your email address', 'Inserisci il tuo indirizzo email') : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : T("That email address doesn't look right", 'Questo indirizzo email non sembra corretto'));
   }
-  if (i === 1) return dErr('demo-when-err', dForm.when.value ? '' : 'Pick one of the three');
+  if (i === 1) return dErr('demo-when-err', dForm.when.value ? '' : T('Pick one of the three', 'Scegli una delle tre opzioni'));
   if (i === 2) {
     const v = $('#demo-desc', demo).value.trim();
-    return dErr('demo-desc-err', v.length < 15 ? 'Write a sentence or two so we know where to start' : '');
+    return dErr('demo-desc-err', v.length < 15 ? T('Write a sentence or two so we know where to start', 'Scrivi una o due frasi, così sappiamo da dove partire') : '');
   }
   return true;
 }
@@ -445,25 +449,26 @@ dForm.addEventListener('submit', async e => {
   const data = dData();
   const msg = $('#demo-done-msg', demo);
   if (GOOGLE_FORM.id) {
-    if (!dSave('Sent')) { dErr('demo-desc-err', "Couldn't send your request. Check your connection and try again."); return; }
+    if (!dSave('Sent')) { dErr('demo-desc-err', T("Couldn't send your request. Check your connection and try again.", 'Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova.')); return; }
     dSent = true;
-    msg.textContent = `We'll write to ${data.email} to set up a short call, then build your demo.`;
+    if (window.pbTrack) pbTrack('generate_lead', { timing: data.when });
+    msg.textContent = T(`We'll write to ${data.email} to set up a short call, then build your demo.`, `Scriveremo a ${data.email} per fissare una breve chiamata, poi prepareremo la tua demo.`);
   } else if (FORM_ENDPOINT) {
     dNext.disabled = true; dNext.textContent = 'Sending…';
     try {
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error(String(r.status));
-      msg.textContent = `We'll write to ${data.email} to set up a short call, then build your demo.`;
+      msg.textContent = T(`We'll write to ${data.email} to set up a short call, then build your demo.`, `Scriveremo a ${data.email} per fissare una breve chiamata, poi prepareremo la tua demo.`);
     } catch (err) {
       dNext.disabled = false; dNext.textContent = 'Send request →';
-      dErr('demo-desc-err', "Couldn't send your request. Check your connection and try again.");
+      dErr('demo-desc-err', T("Couldn't send your request. Check your connection and try again.", 'Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova.'));
       return;
     }
     dNext.disabled = false;
   } else {
     const bodyTxt = `Email: ${data.email}\nWhen: ${data.when}\n\n${data.description}`;
     location.href = `mailto:${FORM_FALLBACK_TO}?subject=${encodeURIComponent('Free demo request')}&body=${encodeURIComponent(bodyTxt)}`;
-    msg.textContent = "Your email app should open with your request filled in. Press send and we'll take it from there.";
+    msg.textContent = T("Your email app should open with your request filled in. Press send and we'll take it from there.", 'Si aprirà la tua app di posta con la richiesta già compilata. Premi invia e al resto pensiamo noi.');
   }
   dShow(3);
 });
@@ -471,6 +476,7 @@ function openDemo() {
   dForm.reset();
   dReq = Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   dLast = ''; dSent = false;
+  if (window.pbTrack) pbTrack('demo_open');
   $$('.d-err', demo).forEach(el => { el.textContent = ''; });
   dShow(0);
   demo.showModal();
@@ -508,7 +514,6 @@ if (tuner) {
   const ticks = links.map((_, i) => { const t = ang(i); return `<circle cx="${CX + Math.cos(t) * R}" cy="${CY - Math.sin(t) * R}" r="2.2" fill="#ebe8e0"/>`; }).join('');
   svg.innerHTML = `<path d="M${CX - R - 42} ${CY} A${R + 42} ${R + 42} 0 0 1 ${CX + R + 42} ${CY} Z" fill="rgba(7,8,11,.82)"/>
     ${arc(R, .25, 2)}${arc(R * .68, .5, 2)}${arc(R * .36, .9, 2)}${ticks}
-    <line x1="${CX - R - 18}" y1="${CY}" x2="${CX + R + 18}" y2="${CY}" stroke="#ebe8e0" stroke-width="2" stroke-linecap="round"/>
     <g id="needle"><line x1="${CX}" y1="${CY}" x2="${CX + R - 8}" y2="${CY}" stroke="#5fa8ff" stroke-width="2" stroke-linecap="round"/></g>
     <circle cx="${CX}" cy="${CY}" r="7" fill="#5fa8ff"/>`;
   tuner.prepend(svg);
@@ -588,10 +593,10 @@ function drawTrain(t) {
 const route = $('#route');
 let routePts = [], comet = [];
 const STEPS = [
-  ['The hospital asks', 'for more medicine'],
-  ['A coordinator prepares', 'prices every line'],
-  ['A manager approves', 'or sends it back'],
-  ['The courier delivers', 'ships, then confirms'],
+  [T('The hospital asks', "L'ospedale chiede"), T('for more medicine', 'altri farmaci')],
+  [T('A coordinator prepares', 'Un coordinatore prepara'), T('prices every line', 'dà un prezzo a ogni riga')],
+  [T('A manager approves', 'Un responsabile approva'), T('or sends it back', 'o la rimanda indietro')],
+  [T('The courier delivers', 'Il corriere consegna'), T('ships, then confirms', 'spedisce e conferma')],
 ];
 function buildRoute() {
   const w = route.clientWidth, h = route.clientHeight;
@@ -629,7 +634,7 @@ function drawRoute(t) {
 
 /* ---------- work: sample app screen, statuses advancing ---------- */
 const mock = $('#mock');
-const STAGES = ['Requested', 'Priced', 'Approved', 'Shipped', 'Delivered'];
+const STAGES = IT ? ['Richiesta', 'Prezzata', 'Approvata', 'Spedita', 'Consegnata'] : ['Requested', 'Priced', 'Approved', 'Shipped', 'Delivered'];
 const mockRows = [['SH-2041', 'Riverside Clinic', 3], ['SH-2042', 'Northgate General', 1], ['SH-2043', "St. Brigid's", 0], ['SH-2044', 'Hôpital Lumière', 4], ['SH-2045', 'Ospedale Aurora', 2]];
 let mockNo = 2046;
 function renderMock(changed) {

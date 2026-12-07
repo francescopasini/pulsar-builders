@@ -245,7 +245,9 @@ footer .serif{font-size:18px;font-weight:600}
 }
 
 /* calls to action */
-.cta-top{position:absolute;top:28px;right:var(--gut);z-index:10}
+.top-r{position:absolute;top:28px;right:var(--gut);z-index:10;display:flex;align-items:center;gap:20px}
+.lang{font:500 14px var(--sans);letter-spacing:.06em;color:var(--dim);text-decoration:none;padding:12px 4px}
+.lang:hover{color:var(--ink)}
 .cta-end{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;margin:clamp(90px,12vw,170px) var(--gut) 0 var(--rail);padding:clamp(32px,5vw,64px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cta-end h2{max-width:20em}
 .cta-end .btn{background:var(--ha);border-color:var(--ha);color:var(--bg)}
@@ -286,3 +288,20 @@ footer .serif{font-size:18px;font-weight:600}
 .d-done p{color:var(--dim)}
 .d-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
 .d-nav .btn.small{min-height:48px}
+
+/* footer legal links + cookie banner */
+footer .legal{display:flex;gap:20px;font:400 13px var(--sans)}
+footer .legal a{color:var(--dim);text-decoration:none}
+footer .legal a:hover{color:var(--ink)}
+#consent{position:fixed;left:var(--gut);bottom:var(--gut);z-index:60;max-width:420px;padding:18px 20px;background:rgba(7,8,11,.94);border:1px solid var(--line);display:grid;gap:14px;font:400 14px/1.5 var(--sans);color:var(--dim)}
+#consent[hidden]{display:none}
+#consent p{margin:0}
+#consent a{color:var(--ink)}
+#consent div{display:flex;gap:10px;justify-content:flex-end}
+.legal-page h2{font:600 22px/1.2 var(--serif);margin:40px 0 10px;color:var(--ink)}
+.legal-page p{max-width:62ch;color:var(--dim)}
+@media (max-width:760px){#consent{left:12px;right:12px;bottom:76px;max-width:none}}
+
+/* home slogan */
+.slogan{margin:26px 0 0;font:600 clamp(22px,2.6vw,34px)/1.15 var(--serif);color:var(--ha);letter-spacing:-.005em}
+.slogan + .lede{margin-top:14px}
