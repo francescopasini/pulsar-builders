@@ -25,7 +25,7 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* brand */
 .brand{position:absolute;top:35px;left:var(--gut);display:flex;align-items:center;gap:12px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:0;z-index:10}
-.brand svg{width:34px;height:34px}
+.brand svg{width:38px;height:23px;margin-top:-2px}
 
 /* page head */
 .head{display:grid;grid-template-columns:minmax(0,1fr);padding:clamp(110px,16vh,170px) var(--gut) 0 var(--rail)}

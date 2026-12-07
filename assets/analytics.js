@@ -1,8 +1,8 @@
 /* Pulsar Builders — Google Analytics + Google Ads, loaded only after the visitor accepts cookies.
    Fill in the ids below; leave an id empty to switch that service off. */
 const GA_ID = 'G-8VYWXSSC6Z'; // Google Analytics 4 measurement id (property "Pulsar Builders")
-const ADS_ID = '';           // Google Ads tag id, e.g. 'AW-1234567890'
-const ADS_LEAD_LABEL = '';   // Google Ads conversion label for a sent demo request, e.g. 'AbC-D_efG-h12_34-567'
+const ADS_ID = 'AW-624411899'; // Google Ads tag id (account 182-190-1049)
+const ADS_LEAD_LABEL = 'gFiqCI2ls8cdEPuJ36kC'; // conversion "Pulsar Builders - demo request"
 
 (() => {
   const KEY = 'pb-consent';  // 'granted' | 'denied'
