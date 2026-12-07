@@ -506,7 +506,7 @@ const tn = { na: 0, nt: 0, cur: 0, drag: false };
 if (tuner) {
   const links = $$('a', tuner), n = links.length;
   const CX = 140, CY = 140, R = 92;
-  const DEG = n === 5 ? [170, 143, 90, 37, 10] : links.map((_, i) => 170 - i * (160 / (n - 1)));
+  const DEG = n === 5 ? [170, 136, 90, 44, 10] : links.map((_, i) => 170 - i * (160 / (n - 1)));
   const ang = i => DEG[i] * Math.PI / 180;
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
