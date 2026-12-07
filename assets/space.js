@@ -506,7 +506,7 @@ const tn = { na: 0, nt: 0, cur: 0, drag: false };
 if (tuner) {
   const links = $$('a', tuner), n = links.length;
   const CX = 140, CY = 140, R = 92;
-  const ang = i => (160 - i * (140 / (n - 1))) * Math.PI / 180;
+  const ang = i => (170 - i * (160 / (n - 1))) * Math.PI / 180;
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 280 168'); svg.setAttribute('aria-hidden', 'true');
@@ -520,12 +520,12 @@ if (tuner) {
   const setFreq = () => {};
   links.forEach((a, i) => {
     const t = ang(i);
-    // labels sit on a circle just outside the dial, with their rows equally spaced in height
-    const LR = R + 26, half = (n - 1) / 2, k = Math.min(i, n - 1 - i);
-    const h0 = Math.sin(ang(0)) * LR, hy = half ? h0 + (LR - h0) * k / half : LR;
-    const hx = Math.sqrt(Math.max(0, LR * LR - hy * hy)) * Math.sign(Math.round(Math.cos(t) * 1000));
-    a.style.setProperty('--lx', CX + hx + 'px');
-    a.style.setProperty('--ly', CY - hy + 'px');
+    // each label hugs its dot from the outside: beside it on the flanks, above it at the top
+    const ux = Math.cos(t), uy = Math.sin(t), LR = R + 8;
+    a.style.setProperty('--lx', CX + ux * LR + 'px');
+    a.style.setProperty('--ly', CY - uy * LR + 'px');
+    a.style.setProperty('--tx', (-50 + 50 * ux).toFixed(1) + '%');
+    a.style.setProperty('--ty', (-50 - 50 * uy).toFixed(1) + '%');
     if (a.getAttribute('aria-current') === 'page') tn.cur = i;
     a.addEventListener('pointerenter', () => { tn.nt = ang(i); setFreq(i); });
     a.addEventListener('pointerleave', () => { if (!tn.drag) { tn.nt = ang(tn.cur); setFreq(tn.cur); } });
@@ -535,7 +535,7 @@ if (tuner) {
   const toAngle = e => {
     const b = svg.getBoundingClientRect();
     const x = (e.clientX - b.left) * 280 / b.width - CX, y = CY - (e.clientY - b.top) * 168 / b.height;
-    return clamp(Math.atan2(Math.max(y, 0), x), 20 * Math.PI / 180, 160 * Math.PI / 180);
+    return clamp(Math.atan2(Math.max(y, 0), x), 10 * Math.PI / 180, 170 * Math.PI / 180);
   };
   const nearest = a => { let best = 0; links.forEach((_, i) => { if (Math.abs(ang(i) - a) < Math.abs(ang(best) - a)) best = i; }); return best; };
   tuner.addEventListener('pointerdown', e => {
