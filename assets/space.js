@@ -236,13 +236,31 @@ function drawRidge(r, t) {
     let best = 1e9;
     for (let i = 0; i < L; i++) { const y = gap * (i + 7 + bandGap * Math.floor(i * 4 / L)); const d = Math.abs(y - r.my); if (d < best) { best = d; hi = i; } }
   }
-  const ys = new Float32Array(lines[0].n.length);
+  /* work out every height first, then scale the whole plot so the tallest peak never leaves the canvas */
+  const N = lines[0].n.length;
+  if (!r.d || r.d.length !== L * N) r.d = new Float32Array(L * N);
+  const d = r.d, Y0 = [];
+  let need = 0;
   for (let i = 0; i < L; i++) {
     const ln = lines[i];
     const y0 = gap * (i + 7 + bandGap * Math.floor(i * 4 / L));
+    Y0[i] = y0;
     const breathe = .7 + .3 * Math.sin(t * .0019 + ln.ph);
     const boost = 1 + r.hover * .9 * Math.exp(-(((i - hi) / 3) ** 2));
-    for (let j = 0; j < ln.n.length; j++) ys[j] = y0 - ridgeY(r, mode, i, L, ln, j, j * step / w, t, breathe) * peak * boost;
+    const room = Math.max(1, y0 - 6);
+    for (let j = 0; j < N; j++) {
+      const v = ridgeY(r, mode, i, L, ln, j, j * step / w, t, breathe) * peak * boost;
+      d[i * N + j] = v;
+      if (v / room > need) need = v / room;
+    }
+  }
+  const target = need > 1 ? 1 / need : 1;
+  r.fit = Math.min(target, (r.fit || 1) + (target - (r.fit || 1)) * .05);
+  const ys = new Float32Array(N);
+  for (let i = 0; i < L; i++) {
+    const y0 = Y0[i];
+    for (let j = 0; j < N; j++) ys[j] = y0 - d[i * N + j] * r.fit;
+    const ln = lines[i];
     g.beginPath(); g.moveTo(0, y0);
     for (let j = 0; j < ln.n.length; j++) g.lineTo(j * step, ys[j]);
     g.lineTo(w, y0); g.lineTo(w, h); g.lineTo(0, h); g.closePath();
@@ -250,7 +268,7 @@ function drawRidge(r, t) {
     g.beginPath(); g.moveTo(0, y0);
     for (let j = 0; j < ln.n.length; j++) g.lineTo(j * step, ys[j]);
     g.strokeStyle = i === hi ? '#5fa8ff' : 'rgba(235,232,224,.82)';
-    g.lineWidth = i === hi ? 1.6 : 1.1;
+    g.lineWidth = i === hi ? 1.6 : 1.1; g.lineJoin = 'round';
     g.stroke();
   }
 }
