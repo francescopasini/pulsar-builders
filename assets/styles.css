@@ -322,3 +322,9 @@ footer .legal a:hover{color:var(--ink)}
   .shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--gut));padding-right:var(--gut);padding-bottom:6px}
   .shot{scroll-snap-align:start}
 }
+/* pricing tiers */
+.tiers{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.tiers .panel h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.01em}
+.tiers .panel h3 small{font:400 15px/1 var(--sans,inherit);color:var(--dim);letter-spacing:0}
+.tier-note{margin-top:22px;color:var(--dim)}
+.steps .cap a{color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -4,7 +4,7 @@ Landing site for Pulsar Builders — personalised applications you can trust.
 
 Static site, no build step: open `index.html` or serve the folder with any web server.
 
-- `index.html`, `work.html`, `trust.html`, `process.html`, `contact.html`, `privacy.html` — the pages in Italian (default)
+- `index.html`, `work.html`, `process.html`, `pricing.html`, `contact.html`, `privacy.html` — the pages in Italian (default); `trust.html` only redirects to `process.html`
 - `en/` — the same pages in English
 - `assets/styles.css` — all styles
 - `assets/space.js` — starfield, pulsar, ridge plots, navigation dial, demo request form
