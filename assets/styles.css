@@ -222,7 +222,7 @@ footer .serif{font-size:18px;font-weight:600}
   /* readouts removed */.readouts-x{display:none}
   .sats{position:relative;inset:auto;grid-column:1;grid-row:3;display:grid;gap:4px;margin-top:28px}
   .sat{position:static;translate:none!important;padding:8px 0}
-  .hero{grid-template-rows:1fr auto auto}
+  .hero{grid-template-rows:1fr auto auto;min-height:max(calc(100svh - 69px),560px);padding-bottom:clamp(56px,9vh,96px)}
   .flight{grid-template-columns:minmax(0,1fr)}
   .flight .fig{display:none}
   .steps{padding-left:26px}
