@@ -418,6 +418,7 @@ function dSave(stage) {
   const sig = JSON.stringify([d, stage]);
   if (sig === dLast) return true;
   dLast = sig;
+  if (window.pbTrack && stage !== 'Sent') pbTrack('demo_step', { stage });
   const fd = new URLSearchParams();
   fd.append(GOOGLE_FORM.email, d.email);
   if (d.when) fd.append(GOOGLE_FORM.when, d.when);
