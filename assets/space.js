@@ -519,70 +519,8 @@ document.addEventListener('click', e => {
 });
 addEventListener('pageshow', () => body.classList.remove('leaving'));
 
-/* ---------- tuner dial ---------- */
-const tuner = $('.tuner');
-const tn = { na: 0, nt: 0, cur: -1, drag: false };
-if (tuner) {
-  const links = $$('a', tuner), n = links.length;
-  const CX = 140, CY = 140, R = 92;
-  const DEG = n === 5 ? [170, 136, 90, 44, 10] : links.map((_, i) => 170 - i * (160 / (n - 1)));
-  const ang = i => i < 0 ? Math.PI : DEG[i] * Math.PI / 180; // no page of the dial open (home, privacy): needle rests flat
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 280 168'); svg.setAttribute('aria-hidden', 'true');
-  const arc = (r, op, w) => `<path d="M${CX - r} ${CY} A${r} ${r} 0 0 1 ${CX + r} ${CY}" fill="none" stroke="#ebe8e0" stroke-opacity="${op}" stroke-width="${w}"/>`;
-  const ticks = links.map((_, i) => { const t = ang(i); return `<circle cx="${CX + Math.cos(t) * R}" cy="${CY - Math.sin(t) * R}" r="2.2" fill="#ebe8e0"/>`; }).join('');
-  svg.innerHTML = `<path d="M${CX - R - 42} ${CY} A${R + 42} ${R + 42} 0 0 1 ${CX + R + 42} ${CY} Z" fill="rgba(7,8,11,.82)"/>
-    ${arc(R, .25, 2)}${arc(R * .68, .5, 2)}${arc(R * .36, .9, 2)}${ticks}
-    <g id="needle"><line x1="${CX}" y1="${CY}" x2="${CX + R - 8}" y2="${CY}" stroke="#5fa8ff" stroke-width="2" stroke-linecap="round"/></g>
-    <circle cx="${CX}" cy="${CY}" r="7" fill="#5fa8ff"/>`;
-  tuner.prepend(svg);
-  const setFreq = () => {};
-  links.forEach((a, i) => {
-    const t = ang(i);
-    // each label hugs its dot from the outside: beside it on the flanks, above it at the top
-    const ux = Math.cos(t), uy = Math.sin(t), LR = R + 8;
-    a.style.setProperty('--lx', CX + ux * LR + 'px');
-    a.style.setProperty('--ly', CY - uy * LR + 'px');
-    a.style.setProperty('--tx', (-50 + 50 * ux).toFixed(1) + '%');
-    a.style.setProperty('--ty', (-50 - 50 * uy).toFixed(1) + '%');
-    if (a.getAttribute('aria-current') === 'page') tn.cur = i;
-    a.addEventListener('pointerenter', () => { tn.nt = ang(i); setFreq(i); });
-    a.addEventListener('pointerleave', () => { if (!tn.drag) { tn.nt = ang(tn.cur); setFreq(tn.cur); } });
-  });
-  tn.na = tn.nt = ang(tn.cur); setFreq(tn.cur);
-  tn.needle = $('#needle', svg); tn.CX = CX; tn.CY = CY;
-  const toAngle = e => {
-    const b = svg.getBoundingClientRect();
-    const x = (e.clientX - b.left) * 280 / b.width - CX, y = CY - (e.clientY - b.top) * 168 / b.height;
-    return clamp(Math.atan2(Math.max(y, 0), x), 10 * Math.PI / 180, 170 * Math.PI / 180);
-  };
-  const nearest = a => { let best = 0; links.forEach((_, i) => { if (Math.abs(ang(i) - a) < Math.abs(ang(best) - a)) best = i; }); return best; };
-  tuner.addEventListener('pointerdown', e => {
-    if (tuner.classList.contains('mini') && !tuner.classList.contains('open') && e.pointerType !== 'mouse' && innerWidth > 760) { e.preventDefault(); e.stopPropagation(); tuner.classList.add('open'); }
-  }, true);
-  document.addEventListener('pointerdown', e => { if (!tuner.contains(e.target)) tuner.classList.remove('open'); });
-  svg.addEventListener('pointerdown', e => { tn.drag = true; svg.setPointerCapture(e.pointerId); tn.nt = toAngle(e); setFreq(nearest(tn.nt)); });
-  svg.addEventListener('pointermove', e => { if (tn.drag) { tn.nt = toAngle(e); setFreq(nearest(tn.nt)); } });
-  svg.addEventListener('pointerup', () => {
-    if (!tn.drag) return; tn.drag = false;
-    const i = nearest(tn.nt); tn.nt = ang(i);
-    if (i !== tn.cur) go(links[i].href);
-  });
-  svg.addEventListener('wheel', e => {
-    e.preventDefault();
-    const i = clamp(nearest(tn.nt) + (e.deltaY > 0 ? 1 : -1), 0, n - 1);
-    tn.nt = ang(i); setFreq(i);
-    clearTimeout(tn.wt); tn.wt = setTimeout(() => { if (i !== tn.cur) go(links[i].href); }, 700);
-  }, { passive: false });
-}
-function needle() {
-  if (!tn.needle) return;
-  const atBottom = scrollY + H >= document.documentElement.scrollHeight - 120;
-  tuner.classList.toggle('mini', scrollY > H * .35 && !atBottom);
-  tn.na += (tn.nt - tn.na) * .16;
-  tn.needle.setAttribute('transform', `rotate(${(-tn.na * 180 / Math.PI).toFixed(2)} ${tn.CX} ${tn.CY})`);
-}
+/* ---------- page menu: a plain bar (top on desktop, bottom on phones), no dial ---------- */
+function needle() {}
 
 /* ---------- home: pulse trains, steady vs ad hoc ---------- */
 const train = $('#train');
