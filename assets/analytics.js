@@ -7,6 +7,7 @@ const UMAMI_DOMAINS = 'francescopasini.github.io'; // only count the live site, 
 const GA_ID = 'G-8VYWXSSC6Z'; // Google Analytics 4 measurement id (property "Pulsar Builders")
 const ADS_ID = 'AW-624411899'; // Google Ads tag id (account 182-190-1049)
 const ADS_LEAD_LABEL = 'gFiqCI2ls8cdEPuJ36kC'; // conversion "Pulsar Builders - demo request"
+const ADS_STEP1_LABEL = 'Nw1LCLO9utEdEPuJ36kC'; // conversion "Pulsar Builders - demo step 1 (email)"
 
 (() => {
   /* ---- Umami (no cookies, no consent needed) ---- */
@@ -53,7 +54,7 @@ const ADS_LEAD_LABEL = 'gFiqCI2ls8cdEPuJ36kC'; // conversion "Pulsar Builders - 
   // Consent Mode v2: nothing is stored until the visitor says yes
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
 
-  let loaded = false;
+  let loaded = false, step1 = false;
   function load() {
     if (loaded || (!GA_ID && !ADS_ID)) return;
     loaded = true;
@@ -76,6 +77,8 @@ const ADS_LEAD_LABEL = 'gFiqCI2ls8cdEPuJ36kC'; // conversion "Pulsar Builders - 
     if (!loaded) return;
     gtag('event', name, params);
     if (name === 'generate_lead' && ADS_ID && ADS_LEAD_LABEL) gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LEAD_LABEL });
+    // first step of the demo form done (email given): counted once per page view
+    if (name === 'demo_step' && /^Step 1 /.test(params.stage || '') && !step1 && ADS_ID && ADS_STEP1_LABEL) { step1 = true; gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_STEP1_LABEL }); }
   };
 
   function banner() {
